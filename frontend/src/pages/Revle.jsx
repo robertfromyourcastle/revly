@@ -12,6 +12,10 @@ function Revle() {
     const [isDisabledSubmitBtn, setIsDisabledSubmitBtn] = useState(true);
     const [selectedEngineType, setSelectedEngineType] = useState(null);
 
+    const [isHoveredPlaySoundButton, setIsHoveredPlaySoundButton] = useState(false);
+    const defaultPlaySoundButton = "src\\assets\\play-sound-1.svg";
+    const hoverPlaySoundButton = "src\\assets\\play-sound-2.svg";
+
     const { key } = useLocation();
 
     useEffect(() => {
@@ -44,53 +48,52 @@ function Revle() {
 
     return (
         <>
-            {/* IF: start && end false display rules */}
-            {!isStartGame && !isEndOfGame ? (
-                <div className='game-card'>
-                    <div className='gamemode-name-container'>
-                        <span className='gamemode-name'>
-                            Revle
-                        </span>
-                    </div>
-                    <div className='gamemode-rules'>
-                        <span className='first-line-of-rules'>
-                            So you think you know cars?
-                        </span>
-                        <p className='rest-of-rules'>
-                            The rules are simple,
-                            you'll hear an engine sound
-                            then you'll try to guess how many pistons it's got.
-                        </p>
-                    </div>
-                    <button type='button' className='play-game-btn' onClick={handleStartGame}><img src="src\assets\F1_tire_Pirelli_empty.svg.webp" alt="" /></button>
-                </div>
-                // ELSE-IF: start true but end false display game
-            ) : isStartGame && !isEndOfGame ? (
-                <div className='game-card'>
-                    {/* <div className='gamemode-name'>{"Revle"}</div> */}
-                    <div className='selected-engine-container'>
-                        <img src="src\assets\I3-engine.svg" alt="" />
-                    </div>
-                    <div className='play-sound-btn-container'>
-                        <button type='button' className='play-sound-btn'><img src="src\assets\play-sound-1.svg" alt="" /></button>
-                    </div>
-                    <div className='engine-type-selection'>
-                        <EngineSelector currentlySelected={handleSelected} />
-                    </div>
-                    <div className='submit-button-container'>
-                        {isDisabledSubmitBtn ? (
-                            <button type='button' className='submit-choice' onClick={handleEndGame} disabled>Submit</button>
-                        ) : (
-                            <button type='button' className='submit-choice' onClick={handleEndGame}>Submit</button>
-                        )}
-                    </div>
-                </div>
-                // ELSE: (so start false but end true) display result
-            ) : (
-                <div className='game-card'>
+            <div className='game-card'>
+                {/* IF: start && end false display rules */}
+                {!isStartGame && !isEndOfGame ? (
+                    <>
+                        <div className='gamemode-name-container'>
+                            <span className='gamemode-name'>
+                                Revle
+                            </span>
+                        </div>
+                        <div className='gamemode-rules'>
+                            <span className='first-line-of-rules'>
+                                So you think you know cars?
+                            </span>
+                            <p className='rest-of-rules'>
+                                The rules are simple,
+                                you'll hear an engine sound
+                                then you'll try to guess how many pistons it's got.
+                            </p>
+                        </div>
+                        <button type='button' className='play-game-btn' onClick={handleStartGame}><img src="src\assets\F1_tire_Pirelli_empty.svg.webp" alt="" /></button>
+                    </>
+                    // ELSE-IF: start true but end false display game
+                ) : isStartGame && !isEndOfGame ? (
+                    <>
+                        <div className='selected-engine-container'>
+                            <img src="src\assets\I3-engine.svg" alt="" />
+                        </div>
+                        <div className='play-sound-btn-container'>
+                            <button type='button' className='play-sound-btn'><img src="src\assets\play-sound-1.svg" alt="" /></button>
+                        </div>
+                        <div className='engine-type-selection'>
+                            <EngineSelector currentlySelected={handleSelected} />
+                        </div>
+                        <div className='submit-button-container'>
+                            {isDisabledSubmitBtn ? (
+                                <button type='button' className='submit-choice' onClick={handleEndGame} disabled>Submit</button>
+                            ) : (
+                                <button type='button' className='submit-choice' onClick={handleEndGame}>Submit</button>
+                            )}
+                        </div>
+                    </>
+                    // ELSE: (so start false but end true) display result
+                ) : (
                     <button type='button' ><img src="src\assets\F1_tire_Pirelli_empty.svg.webp" alt="" /></button>
-                </div>
-            )}
+                )}
+            </div >
         </>
     )
 }
