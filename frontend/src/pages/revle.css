@@ -28,7 +28,6 @@
     font-size: 3rem;
     font-weight: 900;
     line-height: 1.02;
-    font-family: 'Helvetica';
     color: #242423;
 
 }
@@ -120,7 +119,6 @@
     border: none;
     border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.60s ease-in-out;
 }
 
 .play-sound-btn img {
@@ -129,6 +127,7 @@
     object-fit: contain;
     align-items: center;
     justify-content: center;
+    transition: all 3s ease;
 }
 
 
