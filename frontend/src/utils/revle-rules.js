@@ -1,1 +1,1 @@
-export const revleRules = "So you think you know cars?\n\nThe rules are simple,\nyou'll hear an engine sound\nthen you'll try to guess how many pistons it's got."
+export const revleRules = "So you think you know cars?\nThe rules are simple,\nyou'll hear an engine sound\nthen you'll try to guess how many pistons it's got."

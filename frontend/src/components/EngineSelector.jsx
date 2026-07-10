@@ -20,7 +20,7 @@ function EngineSelector({ currentlySelected }) {
                         key={type}
                         type="button"
                         onClick={() => setSelected(type)}
-                        className={`engine-type ${isActive ? "active" : ""}`}
+                        className={`engine-type${isActive ? "-active" : ""}`}
                     >
                         {type}
                     </button>
