@@ -76,7 +76,14 @@ function Revle() {
                             <img src="src\assets\I3-engine.svg" alt="" />
                         </div>
                         <div className='play-sound-btn-container'>
-                            <button type='button' className='play-sound-btn'><img src="src\assets\play-sound-1.svg" alt="" /></button>
+                            <button type='button' className='play-sound-btn'>
+                                <img
+                                    src={isHoveredPlaySoundButton ? hoverPlaySoundButton : defaultPlaySoundButton}
+                                    alt="Play engine sound button"
+                                    onMouseEnter={() => setIsHoveredPlaySoundButton(true)}
+                                    onMouseLeave={() => setIsHoveredPlaySoundButton(false)}
+                                />
+                            </button>
                         </div>
                         <div className='engine-type-selection'>
                             <EngineSelector currentlySelected={handleSelected} />
