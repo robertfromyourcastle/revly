@@ -1,0 +1,20 @@
+<svg width="260" height="179" viewBox="0 0 260 179" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 13C0 5.8203 5.8203 0 13 0H247C254.18 0 260 5.8203 260 13V66C260 73.1797 254.18 79 247 79H13C5.8203 79 0 73.1797 0 66V13Z" fill="#242423"/>
+<circle cx="38" cy="40" r="27" fill="#FAF7F2"/>
+<circle cx="38" cy="40" r="14" fill="#BBB9B9"/>
+<circle cx="99" cy="40" r="27" fill="#FAF7F2"/>
+<circle cx="160" cy="40" r="27" fill="#FAF7F2"/>
+<circle cx="221" cy="40" r="27" fill="#FAF7F2"/>
+<circle cx="99" cy="40" r="14" fill="#BBB9B9"/>
+<circle cx="160" cy="40" r="14" fill="#BBB9B9"/>
+<circle cx="221" cy="40" r="14" fill="#BBB9B9"/>
+<path d="M0 113C0 105.82 5.8203 100 13 100H247C254.18 100 260 105.82 260 113V166C260 173.18 254.18 179 247 179H13C5.8203 179 0 173.18 0 166V113Z" fill="#242423"/>
+<circle cx="38" cy="140" r="27" fill="#FAF7F2"/>
+<circle cx="38" cy="140" r="14" fill="#BBB9B9"/>
+<circle cx="99" cy="140" r="27" fill="#FAF7F2"/>
+<circle cx="160" cy="140" r="27" fill="#FAF7F2"/>
+<circle cx="221" cy="140" r="27" fill="#FAF7F2"/>
+<circle cx="99" cy="140" r="14" fill="#BBB9B9"/>
+<circle cx="160" cy="140" r="14" fill="#BBB9B9"/>
+<circle cx="221" cy="140" r="14" fill="#BBB9B9"/>
+</svg>
