@@ -105,10 +105,10 @@ function Revle() {
                         <div className='answer-reveal-container'>
                             <span className='answer-reveal-sentence'>it's a(n)</span>
                             <img
-                                src=''
+                                src='src\assets\v10-red.svg'
                                 alt=''
                             />
-                            <div className='button-like-answer'>I4</div>
+                            <button type='button' className='button-like-answer' disabled>I4</button>
                         </div>
                         {/* <input type="text" name='name' className='name' placeholder='Your name'/> */}
                     </>
