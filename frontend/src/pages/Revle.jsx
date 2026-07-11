@@ -4,6 +4,7 @@ import EngineSelector from '../components/EngineSelector';
 import { useLocation } from 'react-router-dom';
 
 import '../pages/revle.css';
+import { engineTypeIconPaths } from '../utils/engineTypeIconPath';
 
 function Revle() {
 
@@ -73,7 +74,13 @@ function Revle() {
                 ) : isStartGame && !isEndOfGame ? (
                     <>
                         <div className='selected-engine-container'>
-                            <img src="src\assets\I3-engine.svg" alt="" />
+                            {engineTypeIconPaths.map((path, id) => {
+                                return <img
+                                    key={id}
+                                    src={path}
+                                    alt="Selected engine type icon"
+                                />
+                            })}
                         </div>
                         <div className='play-sound-btn-container'>
                             <button type='button' className='play-sound-btn'>
@@ -92,7 +99,7 @@ function Revle() {
                             {isDisabledSubmitBtn ? (
                                 <button type='button' className='submit-choice' onClick={handleEndGame} disabled>Submit</button>
                             ) : (
-                                <button type='button' className='submit-choice' onClick={handleEndGame}>Submit</button>
+                                <button type='button' className='submit-choice' onClick={handleEndGame}>Rev it!</button>
                             )}
                         </div>
                     </>
