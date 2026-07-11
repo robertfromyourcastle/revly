@@ -75,10 +75,19 @@ function Revle() {
                     <>
                         <div className='selected-engine-container'>
                             {engineTypeIconPaths.map((path, id) => {
+                                if (path.abbr === selectedEngineType) {
+                                    return <img
+                                        key={id}
+                                        src={path.path}
+                                        alt="Selected engine type icon"
+                                        className='selected-engine-type-icon-active'
+                                    />
+                                }
                                 return <img
                                     key={id}
-                                    src={path}
+                                    src={path.path}
                                     alt="Selected engine type icon"
+                                    className='selected-engine-type-icon'
                                 />
                             })}
                         </div>
