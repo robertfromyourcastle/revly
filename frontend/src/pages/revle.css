@@ -225,6 +225,11 @@
     cursor: pointer;
 }
 
+.submit-choice:disabled {
+    cursor:not-allowed;
+    background-color: #817E7E;
+}
+
 .results-container {
     width: 100%;
     height: 100%;

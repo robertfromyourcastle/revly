@@ -106,7 +106,7 @@ function Revle() {
                         </div>
                         <div className='submit-button-container'>
                             {isDisabledSubmitBtn ? (
-                                <button type='button' className='submit-choice' onClick={handleEndGame} disabled>Submit</button>
+                                <button type='button' className='submit-choice' onClick={handleEndGame} disabled>Rev it!</button>
                             ) : (
                                 <button type='button' className='submit-choice' onClick={handleEndGame}>Rev it!</button>
                             )}
