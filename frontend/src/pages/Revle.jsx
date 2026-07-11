@@ -98,7 +98,20 @@ function Revle() {
                     </>
                     // ELSE: (so start false but end true) display result
                 ) : (
-                    <button type='button' ><img src="src\assets\F1_tire_Pirelli_empty.svg.webp" alt="" /></button>
+                    <>
+                        <div className='result-container'>
+                            <span className='game-result'>Result</span>
+                        </div>
+                        <div className='answer-reveal-container'>
+                            <span className='answer-reveal-sentence'>it's a(n)</span>
+                            <img
+                                src=''
+                                alt=''
+                            />
+                            <div className='button-like-answer'>I4</div>
+                        </div>
+                        {/* <input type="text" name='name' className='name' placeholder='Your name'/> */}
+                    </>
                 )}
             </div >
         </>
