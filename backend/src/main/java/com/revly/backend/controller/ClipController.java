@@ -1,0 +1,43 @@
+package com.revly.backend.controller;
+
+import com.revly.backend.DTO.ClipGuessRequestDTO;
+import com.revly.backend.DTO.ClipGuessResponseDTO;
+import com.revly.backend.DTO.ClipResponseDTO;
+import com.revly.backend.service.ClipService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/clips")
+public class ClipController {
+
+    private final ClipService clipService;
+
+    @Autowired
+    public ClipController(ClipService clipService) {
+        this.clipService = clipService;
+    }
+
+    @GetMapping("/revle")
+    public ClipResponseDTO getDailyClip() {
+        return clipService.getDailyClip();
+    }
+
+    @GetMapping("/random")
+    public List<ClipResponseDTO> getRandomClips(
+            @RequestParam(name = "count", defaultValue = "5") int count
+    ) {
+        return clipService.getRandomClips(count);
+    }
+
+    @PostMapping("/{id}/guess")
+    public ClipGuessResponseDTO checkGuess(
+            @PathVariable("id") long clipId,
+            @RequestBody ClipGuessRequestDTO request
+    ) {
+        return clipService.checkGuess(clipId, request.getGuessedEngineType());
+    }
+
+}

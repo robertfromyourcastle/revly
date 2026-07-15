@@ -51,4 +51,12 @@ public class LeaderboardEntry {
     public void setScore(int score) {
         this.score = score;
     }
+
+    public OffsetDateTime getPlayedAt() {
+        return playedAt;
+    }
+
+    public void setPlayedAt(OffsetDateTime playedAt) {
+        this.playedAt = playedAt;
+    }
 }
