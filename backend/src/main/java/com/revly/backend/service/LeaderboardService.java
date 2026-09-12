@@ -5,11 +5,16 @@ import com.revly.backend.DTO.LeaderboardResponseDTO;
 import com.revly.backend.entity.GameMode;
 import com.revly.backend.entity.LeaderboardEntry;
 import com.revly.backend.repository.LeaderboardRepository;
+import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class LeaderboardService {
@@ -26,27 +31,40 @@ public class LeaderboardService {
         newEntry.setScore(request.getScore());
         newEntry.setGameMode(request.getGameMode());
         LeaderboardEntry saved = leaderboardRepository.save(newEntry);
-        LeaderboardResponseDTO response = new LeaderboardResponseDTO();
-        response.setId(saved.getId());
-        response.setPlayerName(saved.getPlayerName());
-        response.setScore(saved.getScore());
-        response.setGameMode(saved.getGameMode());
-        response.setPlayedAt(saved.getPlayedAt());
-        return response;
+        return mapToDTO(saved);
     }
 
-    public List<LeaderboardResponseDTO> getLeaderboard(GameMode gameMode) {
-        List<LeaderboardEntry> allEntries = leaderboardRepository.findByGameMode(gameMode);
-        List<LeaderboardResponseDTO> response = new ArrayList<>();
-        for (LeaderboardEntry entry : allEntries) {
-            LeaderboardResponseDTO entryDTO = new LeaderboardResponseDTO();
-            entryDTO.setId(entry.getId());
-            entryDTO.setPlayerName(entry.getPlayerName());
-            entryDTO.setScore(entry.getScore());
-            entryDTO.setGameMode(entry.getGameMode());
-            entryDTO.setPlayedAt(entry.getPlayedAt());
-            response.add(entryDTO);
-        }
-        return response;
+    public Page<LeaderboardResponseDTO> getLeaderboard(GameMode gameMode, int page, int size) {
+        // Default to sorting by highest score first
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "score"));
+
+        Page<LeaderboardEntry> entriesPage = leaderboardRepository.findByGameMode(gameMode, pageable);
+
+        return entriesPage.map(this::mapToDTO);
     }
+
+    public int getUserRank(GameMode gameMode, String playerName) {
+        Optional<LeaderboardEntry> userEntryOpt = leaderboardRepository.findTopByGameModeAndPlayerNameOrderByScoreDesc(gameMode, playerName);
+
+        if (userEntryOpt.isEmpty()) {
+            return -1;
+        }
+
+        int userScore = userEntryOpt.get().getScore();
+
+        long playersAhead = leaderboardRepository.countByGameModeAndScoreGreaterThan(gameMode, userScore);
+
+        return (int) playersAhead + 1;
+    }
+
+    private LeaderboardResponseDTO mapToDTO(LeaderboardEntry entry) {
+        LeaderboardResponseDTO dto = new LeaderboardResponseDTO();
+        dto.setId(entry.getId());
+        dto.setPlayerName(entry.getPlayerName());
+        dto.setScore(entry.getScore());
+        dto.setGameMode(entry.getGameMode());
+        dto.setPlayedAt(entry.getPlayedAt());
+        return dto;
+    }
+
 }

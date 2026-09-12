@@ -4,9 +4,9 @@ import com.revly.backend.DTO.LeaderboardRequestDTO;
 import com.revly.backend.DTO.LeaderboardResponseDTO;
 import com.revly.backend.entity.GameMode;
 import com.revly.backend.service.LeaderboardService;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.http.ResponseEntity;
 
 @RestController
 @RequestMapping("/api/leaderboard")
@@ -25,9 +25,26 @@ public class LeaderboardController {
     }
 
     @GetMapping
-    public List<LeaderboardResponseDTO> getLeaderboard(
-            @RequestParam("gameMode") GameMode gameMode
+    public Page<LeaderboardResponseDTO> getLeaderboard(
+            @RequestParam("gameMode") GameMode gameMode,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "25") int size
     ) {
-        return leaderboardService.getLeaderboard(gameMode);
+        return leaderboardService.getLeaderboard(gameMode, page, size);
     }
+
+    @GetMapping("/user-rank")
+    public ResponseEntity<Integer> getLeaderboardBasedOnPlayerName(
+            @RequestParam("gameMode") GameMode gameMode,
+            @RequestParam("playerName") String name
+    ) {
+        int rank = leaderboardService.getUserRank(gameMode, name);
+
+        if (rank == -1) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(rank);
+    }
+
 }
