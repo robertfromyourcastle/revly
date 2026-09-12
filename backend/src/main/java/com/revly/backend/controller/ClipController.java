@@ -32,6 +32,11 @@ public class ClipController {
         return clipService.getRandomClips(count);
     }
 
+    @GetMapping("/five-rounds")
+    public ClipResponseDTO getRandomClip() {
+        return clipService.getRandomClip();
+    }
+
     @PostMapping("/{id}/guess")
     public ClipGuessResponseDTO checkGuess(
             @PathVariable("id") long clipId,
