@@ -1,7 +1,35 @@
-nav {
-    height: 60px;
+a {
+    text-decoration: none;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+#root {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
 }
 
 body {
     background-color: #FAF7F2;
+    overflow-x: hidden;
 }
+
+/*
+color palette: {
+    white: #faf7f2,
+    butter: #f9edda,
+    card-topline: #e2d6c1,
+    dark-gray(logo): #817e7e,
+    lighter-gray: #bbb9b9,
+    orange: #fa9256,
+    red: #e53935,
+    darker-black: #242423,
+    lighter-black(engines): #313242
+}
+*/
