@@ -4,133 +4,67 @@ import EngineSelector from '../components/EngineSelector';
 import { useLocation } from 'react-router-dom';
 
 import '../pages/revle.css';
-import { engineTypeIconPaths } from '../utils/engineTypeIconPath';
+
+import StartScreen from '../components/StartScreen';
+import GameScreen from '../components/GameScreen';
+import ResultScreen from '../components/ResultScreen';
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function Revle() {
 
+    const todaysDate = Temporal.Now.plainDateISO().toString();
+
+    const lastPlayedDate = localStorage.getItem("lastPlayedDate") || "";
+    const lastResult = JSON.parse(localStorage.getItem("lastResult")) || "";
+
+    const [lastPlayedDateState, setLastPlayedDateState] = useState(lastPlayedDate);
     const [isStartGame, setIsStartGame] = useState(false);
     const [isEndOfGame, setIsEndOfGame] = useState(false);
-    const [isDisabledSubmitBtn, setIsDisabledSubmitBtn] = useState(true);
-    const [selectedEngineType, setSelectedEngineType] = useState(null);
-
-    const [isHoveredPlaySoundButton, setIsHoveredPlaySoundButton] = useState(false);
-    const defaultPlaySoundButton = "src\\assets\\play-sound-1.svg";
-    const hoverPlaySoundButton = "src\\assets\\play-sound-2.svg";
+    const [result, setResult] = useState(lastResult);
 
     const { key } = useLocation();
 
     useEffect(() => {
-        setIsStartGame(false);
-        setIsEndOfGame(false);
-        setSelectedEngineType(null);
-    }, [key])
 
-    useEffect(() => {
-        if (selectedEngineType) {
-            setIsDisabledSubmitBtn(false);
+        if (lastPlayedDateState === todaysDate) {
+            setIsStartGame(false);
+            setIsEndOfGame(true);
+        } else {
+            setIsStartGame(false);
+            setIsEndOfGame(false);
         }
-    }, [selectedEngineType])
-
+    }, [key, lastPlayedDate])
 
     function handleStartGame() {
-        setIsStartGame(true);
+        if (lastPlayedDate !== true) {
+            setIsStartGame(true);
+        }
     }
 
-    function handleEndGame() {
+    function handleEndGame(result) {
         setIsStartGame(false);
         setIsEndOfGame(true);
-
-    }
-
-    function handleSelected(selectedType) {
-        setIsDisabledSubmitBtn(true);
-        setSelectedEngineType(selectedType);
+        setResult(result);
+        localStorage.setItem("lastPlayedDate", todaysDate);
+        setLastPlayedDateState(localStorage.getItem("lastPlayedDate"));
+        localStorage.setItem("lastResult", JSON.stringify(result));
     }
 
     return (
-        <>
+        <div className='revle-page'>
             <div className='game-card'>
-                {/* IF: start && end false display rules */}
                 {!isStartGame && !isEndOfGame ? (
-                    <>
-                        <div className='gamemode-name-container'>
-                            <span className='gamemode-name'>
-                                Revle
-                            </span>
-                        </div>
-                        <div className='gamemode-rules'>
-                            <span className='first-line-of-rules'>
-                                So you think you know cars?
-                            </span>
-                            <p className='rest-of-rules'>
-                                The rules are simple,
-                                you'll hear an engine sound
-                                then you'll try to guess how many pistons it's got.
-                            </p>
-                        </div>
-                        <button type='button' className='play-game-btn' onClick={handleStartGame}><img src="src\assets\F1_tire_Pirelli_empty.svg.webp" alt="" /></button>
-                    </>
-                    // ELSE-IF: start true but end false display game
+                    <StartScreen onStartGame={handleStartGame} titleOfTheGame={"Revle"} />
                 ) : isStartGame && !isEndOfGame ? (
-                    <>
-                        <div className='selected-engine-container'>
-                            {engineTypeIconPaths.map((path, id) => {
-                                if (path.abbr === selectedEngineType) {
-                                    return <img
-                                        key={id}
-                                        src={path.path}
-                                        alt="Selected engine type icon"
-                                        className='selected-engine-type-icon-active'
-                                    />
-                                }
-                                return <img
-                                    key={id}
-                                    src={path.path}
-                                    alt="Selected engine type icon"
-                                    className='selected-engine-type-icon'
-                                />
-                            })}
-                        </div>
-                        <div className='play-sound-btn-container'>
-                            <button type='button' className='play-sound-btn'>
-                                <img
-                                    src={isHoveredPlaySoundButton ? hoverPlaySoundButton : defaultPlaySoundButton}
-                                    alt="Play engine sound button"
-                                    onMouseEnter={() => setIsHoveredPlaySoundButton(true)}
-                                    onMouseLeave={() => setIsHoveredPlaySoundButton(false)}
-                                />
-                            </button>
-                        </div>
-                        <div className='engine-type-selection'>
-                            <EngineSelector currentlySelected={handleSelected} />
-                        </div>
-                        <div className='submit-button-container'>
-                            {isDisabledSubmitBtn ? (
-                                <button type='button' className='submit-choice' onClick={handleEndGame} disabled>Rev it!</button>
-                            ) : (
-                                <button type='button' className='submit-choice' onClick={handleEndGame}>Rev it!</button>
-                            )}
-                        </div>
-                    </>
-                    // ELSE: (so start false but end true) display result
+                    <GameScreen
+                        onEndGame={handleEndGame}
+                    />
                 ) : (
-                    <>
-                        <div className='result-container'>
-                            <span className='game-result'>Result</span>
-                        </div>
-                        <div className='answer-reveal-container'>
-                            <span className='answer-reveal-sentence'>it's a(n)</span>
-                            <img
-                                src='src\assets\v10-red.svg'
-                                alt=''
-                            />
-                            <button type='button' className='button-like-answer' disabled>I4</button>
-                        </div>
-                        {/* <input type="text" name='name' className='name' placeholder='Your name'/> */}
-                    </>
+                    <ResultScreen correctEngine={result} />
                 )}
-            </div >
-        </>
+            </div>
+        </div>
     )
 }
 
