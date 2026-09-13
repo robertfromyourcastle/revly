@@ -1,0 +1,8 @@
+spring.application.name=backend
+
+spring.datasource.url=jdbc:postgresql://<your-supabase-pooler-host>:5432/postgres
+spring.datasource.username=<your-supabase-pooler-username>
+spring.datasource.password=<your-supabase-db-password>
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+app.cors.allowed-origins=http://localhost:5173
