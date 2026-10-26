@@ -522,6 +522,7 @@
 .pagination button:disabled {
     opacity: 1;
     cursor: default;
+    visibility: hidden;
 }
 
 .back-to-summary {

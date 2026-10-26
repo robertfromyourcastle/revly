@@ -8,6 +8,8 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function GameScreen({ onEndGame }) {
 
+    const hasfetched = useRef(false);
+
     const [currentlySelectedEngineType, setCurrentlySelectedEngineType] = useState(null);
     const [isDisabledSubmitBtn, setIsDisabledSubmitBtn] = useState(true);
     const [result, setResult] = useState(null);
@@ -21,6 +23,9 @@ function GameScreen({ onEndGame }) {
 
 
     useEffect(() => {
+        if (hasfetched.current) return;
+        hasfetched.current = true;
+
         async function fetchClipToGuess() {
             try {
                 const urlSplitAtSlashesArr = window.location.href.split("/");

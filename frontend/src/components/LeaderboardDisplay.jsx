@@ -6,7 +6,7 @@ import LeaderboardPagination from "./LeaderboardPagination";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-function LeaderboardDisplay({ gamemode, currentUserName, onBack, currentUserId, howManyRounds }) {
+function LeaderboardDisplay({ gamemode, currentUserName, onBack, currentUserId, howManyRounds, didAlreadyPost }) {
 
     const [currentRows, setCurrentRows] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
@@ -48,12 +48,13 @@ function LeaderboardDisplay({ gamemode, currentUserName, onBack, currentUserId, 
 
             const backendMode = gamemode === 'revle' ? 'DAILY' : 'FIVE_ROUNDS';
 
-            const response = await fetch(`${API_BASE_URL}/api/leaderboard/user-rank?gameMode=${backendMode}&playerName=${currentUserName}`)
+            const queryParam = currentUserId ? `entryId=${currentUserId}` : `playerName=${encodeURIComponent(currentUserName)}`;
+
+            const response = await fetch(`${API_BASE_URL}/api/leaderboard/user-rank?gameMode=${backendMode}&${queryParam}`)
 
             if (response.ok) {
                 const data = await response.json();
-                console.log("Successful fetch.");
-                console.log(data);
+                console.log("Successful fetch. Rank: ", data);
                 if (data > 0) {
                     const targetPage = Math.ceil(data / 10);
                     setCurrentPage(targetPage)
@@ -98,7 +99,8 @@ function LeaderboardDisplay({ gamemode, currentUserName, onBack, currentUserId, 
                 />
                 <LeaderboardTable
                     rows={currentRows}
-                    currentUserId={currentUserName}
+                    currentEntryId={currentUserId}
+                    currentUserName={currentUserName}
                     currentPage={currentPage}
                     howManyRounds={howManyRounds}
                 />
@@ -110,7 +112,7 @@ function LeaderboardDisplay({ gamemode, currentUserName, onBack, currentUserId, 
                     onPageChange={(page) => setCurrentPage(page)}
                 />
             </div>
-            <button className="back-to-summary" onClick={onBack}>Back to summary</button>
+            {!didAlreadyPost && <button className="back-to-summary" onClick={onBack}>Back to summary</button>}
         </>
     )
 }

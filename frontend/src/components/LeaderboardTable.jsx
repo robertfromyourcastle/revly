@@ -1,5 +1,5 @@
 
-function LeaderboardTable({ rows, currentUserId, currentPage, howManyRounds }) {
+function LeaderboardTable({ rows, currentEntryId, currentUserName, currentPage, howManyRounds }) {
     return (
         <table className="leaderboard-table">
             <thead>
@@ -12,17 +12,21 @@ function LeaderboardTable({ rows, currentUserId, currentPage, howManyRounds }) {
             </thead>
             <tbody>
                 {rows.length > 0 ? (
-                    rows.map((row, index) => (
-                        <tr
-                            key={row.id}
-                            className={row.playerName === currentUserId ? 'highlight-user' : ''}
-                        >
-                            <td>{((currentPage - 1) * 10) + index + 1}</td>
-                            <td>{row.playerName}</td>
-                            <td>{howManyRounds}/{row.score}</td>
-                            <td>{new Date(row.playedAt).toLocaleDateString()}</td>
-                        </tr>
-                    ))
+                    rows.map((row, index) => {
+                        const isHighlighted = currentEntryId ? row.id === currentEntryId : row.playerName === currentUserName
+
+                        return (
+                            <tr
+                                key={row.id}
+                                className={isHighlighted ? 'highlight-user' : ''}
+                            >
+                                <td>{((currentPage - 1) * 10) + index + 1}</td>
+                                <td>{row.playerName}</td>
+                                <td>{howManyRounds}/{row.score}</td>
+                                <td>{new Date(row.playedAt).toLocaleDateString()}</td>
+                            </tr>
+                        )
+                    })
                 ) : (
                     <tr>
                         <td colSpan={4}>No leaderboard records found.</td>

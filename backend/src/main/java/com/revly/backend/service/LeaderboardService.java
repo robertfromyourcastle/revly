@@ -34,25 +34,41 @@ public class LeaderboardService {
 
     public Page<LeaderboardResponseDTO> getLeaderboard(GameMode gameMode, int page, int size) {
         // Default to sorting by highest score first
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "score"));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(
+                /* Sort.Direction.DESC, "score" */
+                Sort.Order.desc("score"),
+                Sort.Order.asc("playedAt"),
+                Sort.Order.asc("id")));
 
         Page<LeaderboardEntry> entriesPage = leaderboardRepository.findByGameMode(gameMode, pageable);
 
         return entriesPage.map(this::mapToDTO);
     }
 
-    public int getUserRank(GameMode gameMode, String playerName) {
-        Optional<LeaderboardEntry> userEntryOpt = leaderboardRepository.findTopByGameModeAndPlayerNameOrderByScoreDesc(gameMode, playerName);
+    public int getUserRank(GameMode gameMode, Long entryId, String playerName) {
+        Optional<LeaderboardEntry> userEntryOpt;
+
+        if (entryId != null) {
+            userEntryOpt = leaderboardRepository.findById(entryId)
+                    .filter(entry -> entry.getGameMode() == gameMode);
+        } else if (playerName != null && !playerName.trim().isEmpty()) {
+            userEntryOpt = leaderboardRepository
+                    .findTopByGameModeAndPlayerNameOrderByScoreDescPlayedAtAscIdAsc(gameMode,
+                            playerName);
+        } else {
+            return -1;
+        }
 
         if (userEntryOpt.isEmpty()) {
             return -1;
         }
 
-        int userScore = userEntryOpt.get().getScore();
-
-        long playersAhead = leaderboardRepository.countByGameModeAndScoreGreaterThan(gameMode, userScore);
-
-        return (int) playersAhead + 1;
+        LeaderboardEntry entry = userEntryOpt.get();
+        return (int) leaderboardRepository.calculateRank(
+                gameMode,
+                entry.getScore(),
+                entry.getPlayedAt(),
+                entry.getId());
     }
 
     private LeaderboardResponseDTO mapToDTO(LeaderboardEntry entry) {

@@ -46,7 +46,11 @@ function ReportButton() {
                             <textarea name="report-field" className="textarea-field" onChange={(e) => setMessage(e.target.value)} value={message} />
                         </label>
                         {/* <input type="text" className="input-field" onChange={(e) => setMessage(e.target.value)} value={message} /> */}
-                        <button type="button" className="btn--orange--rounded" onClick={handleReportSubmission}>Report it!</button>
+                        {message && message.trim() !== "" ? (
+                            <button type="button" className="btn--orange--rounded" onClick={handleReportSubmission}>Report it!</button>
+                        ) : (
+                            <button type="button" className="btn--orange--rounded" onClick={handleReportSubmission} disabled>Report it!</button>
+                        )}
                     </div>
                 </div>
             )}

@@ -19,8 +19,7 @@ public class LeaderboardController {
 
     @PostMapping
     public LeaderboardResponseDTO submitScore(
-            @RequestBody LeaderboardRequestDTO request
-    ) {
+            @RequestBody LeaderboardRequestDTO request) {
         return leaderboardService.submitScore(request);
     }
 
@@ -28,17 +27,16 @@ public class LeaderboardController {
     public Page<LeaderboardResponseDTO> getLeaderboard(
             @RequestParam("gameMode") GameMode gameMode,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "25") int size
-    ) {
+            @RequestParam(defaultValue = "25") int size) {
         return leaderboardService.getLeaderboard(gameMode, page, size);
     }
 
     @GetMapping("/user-rank")
     public ResponseEntity<Integer> getLeaderboardBasedOnPlayerName(
             @RequestParam("gameMode") GameMode gameMode,
-            @RequestParam("playerName") String name
-    ) {
-        int rank = leaderboardService.getUserRank(gameMode, name);
+            @RequestParam(value = "entryId", required = false) Long entryId,
+            @RequestParam(value = "playerName", required = false) String playerName) {
+        int rank = leaderboardService.getUserRank(gameMode, entryId, playerName);
 
         if (rank == -1) {
             return ResponseEntity.notFound().build();
