@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import logo from '../assets/logo.svg'
 
 import '../components/navBar.css'
 
@@ -9,7 +9,7 @@ function NavBar() {
 
     return (
         <nav>
-            <Link className='home-btn' to="/"><img src='src\assets\logo.svg' /></Link>
+            <Link className='home-btn' to="/"><img src={logo} /></Link>
             <div className="page-link-container">
                 <Link className='page-link' to='/revle'>
                     <span className={location.pathname === "/revle" || location.pathname === "/" ? "link-text-content-active" : "link-text-content"}>

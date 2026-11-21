@@ -1,5 +1,7 @@
 import { useState } from "react"
 
+import reportButton from '../assets/report-btn.svg'
+
 import './reportButton.css'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -34,7 +36,7 @@ function ReportButton() {
 
     return (
         <>
-            <button type="button" className="report-btn" onClick={() => setIsModalShown(true)}><img src="src\assets\report-btn.svg" /></button>
+            <button type="button" className="report-btn" onClick={() => setIsModalShown(true)}><img src={reportButton} /></button>
 
             {isModalShown && (
                 <div className="modal">

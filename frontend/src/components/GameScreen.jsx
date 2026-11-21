@@ -4,6 +4,9 @@ import { engineTypeIconPaths } from '../utils/engineTypeIconPath';
 import EngineSelector from './EngineSelector';
 import { Navigate } from 'react-router-dom';
 
+import hoverPlaySoundButton from '../assets/play-sound-2.svg'
+import defaultPlaySoundButton from '../assets/play-sound-1.svg'
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function GameScreen({ onEndGame }) {
@@ -15,8 +18,6 @@ function GameScreen({ onEndGame }) {
     const [result, setResult] = useState(null);
 
     const [isHoveredPlaySoundButton, setIsHoveredPlaySoundButton] = useState(false);
-    const defaultPlaySoundButton = "src\\assets\\play-sound-1.svg";
-    const hoverPlaySoundButton = "src\\assets\\play-sound-2.svg";
 
     const [clipToGuess, setClipToGuess] = useState(null);
     const audioObj = useRef(null);

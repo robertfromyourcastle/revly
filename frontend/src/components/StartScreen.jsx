@@ -1,3 +1,4 @@
+import startButton from '../assets/F1_tire_Pirelli_empty.svg.webp'
 
 function StartScreen({ onStartGame, titleOfTheGame }) {
     return (
@@ -24,7 +25,7 @@ function StartScreen({ onStartGame, titleOfTheGame }) {
                     You only get one shot. Nothing to worry.
                 </p>
             </div>
-            <button type='button' className='play-game-btn' onClick={onStartGame}><img src="src\assets\F1_tire_Pirelli_empty.svg.webp" alt="" /></button>
+            <button type='button' className='play-game-btn' onClick={onStartGame}><img src={startButton} alt="" /></button>
         </>
     )
 }
