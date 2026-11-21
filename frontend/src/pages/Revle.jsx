@@ -1,54 +1,33 @@
-import React, { useEffect, useState } from 'react'
-import GameCard from '../components/GameCard'
-import EngineSelector from '../components/EngineSelector';
-import { useLocation } from 'react-router-dom';
+import { useState } from 'react'
 
 import '../pages/revle.css';
 
 import StartScreen from '../components/StartScreen';
 import GameScreen from '../components/GameScreen';
 import ResultScreen from '../components/ResultScreen';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+import { getLocalDateISO, getStoredJSON, getStoredValue, setStoredValue } from '../utils/localDate';
 
 function Revle() {
 
-    const todaysDate = Temporal.Now.plainDateISO().toString();
+    const todaysDate = getLocalDateISO();
 
-    const lastPlayedDate = localStorage.getItem("lastPlayedDate") || "";
-    const lastResult = JSON.parse(localStorage.getItem("lastResult")) || "";
+    const lastPlayedDate = getStoredValue("lastPlayedDate");
+    const lastResult = getStoredJSON("lastResult");
 
-    const [lastPlayedDateState, setLastPlayedDateState] = useState(lastPlayedDate);
     const [isStartGame, setIsStartGame] = useState(false);
-    const [isEndOfGame, setIsEndOfGame] = useState(false);
+    const [isEndOfGame, setIsEndOfGame] = useState(lastPlayedDate === todaysDate);
     const [result, setResult] = useState(lastResult);
 
-    const { key } = useLocation();
-
-    useEffect(() => {
-
-        if (lastPlayedDateState === todaysDate) {
-            setIsStartGame(false);
-            setIsEndOfGame(true);
-        } else {
-            setIsStartGame(false);
-            setIsEndOfGame(false);
-        }
-    }, [key, lastPlayedDate])
-
     function handleStartGame() {
-        if (lastPlayedDate !== true) {
-            setIsStartGame(true);
-        }
+        setIsStartGame(true);
     }
 
     function handleEndGame(result) {
         setIsStartGame(false);
         setIsEndOfGame(true);
         setResult(result);
-        localStorage.setItem("lastPlayedDate", todaysDate);
-        setLastPlayedDateState(localStorage.getItem("lastPlayedDate"));
-        localStorage.setItem("lastResult", JSON.stringify(result));
+        setStoredValue("lastPlayedDate", todaysDate);
+        setStoredValue("lastResult", JSON.stringify(result));
     }
 
     return (
