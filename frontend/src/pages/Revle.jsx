@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import '../pages/revle.css';
 
@@ -6,8 +6,11 @@ import StartScreen from '../components/StartScreen';
 import GameScreen from '../components/GameScreen';
 import ResultScreen from '../components/ResultScreen';
 import { getLocalDateISO, getStoredJSON, getStoredValue, setStoredValue } from '../utils/localDate';
+import { useLocation } from 'react-router-dom';
 
-function Revle() {
+function Revle({ gamemode }) {
+
+    const location = useLocation()
 
     const todaysDate = getLocalDateISO();
 
@@ -17,6 +20,16 @@ function Revle() {
     const [isStartGame, setIsStartGame] = useState(false);
     const [isEndOfGame, setIsEndOfGame] = useState(lastPlayedDate === todaysDate);
     const [result, setResult] = useState(lastResult);
+
+    useEffect(() => {
+        if (location.state?.error) {
+            setIsStartGame(false);
+        }
+    }, [location.key, location.state])
+
+    function handleLoadError() {
+        setIsStartGame(false);
+    }
 
     function handleStartGame() {
         setIsStartGame(true);
@@ -38,6 +51,8 @@ function Revle() {
                 ) : isStartGame && !isEndOfGame ? (
                     <GameScreen
                         onEndGame={handleEndGame}
+                        onLoadError={handleLoadError}
+                        gamemode={gamemode}
                     />
                 ) : (
                     <ResultScreen correctEngine={result} />

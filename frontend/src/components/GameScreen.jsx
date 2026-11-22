@@ -2,16 +2,17 @@ import { useState, useEffect, useRef } from 'react';
 
 import { engineTypeIconPaths } from '../utils/engineTypeIconPath';
 import EngineSelector from './EngineSelector';
-import { Navigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import hoverPlaySoundButton from '../assets/play-sound-2.svg'
 import defaultPlaySoundButton from '../assets/play-sound-1.svg'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-function GameScreen({ onEndGame }) {
+function GameScreen({ onEndGame, onLoadError, gamemode }) {
 
     const hasfetched = useRef(false);
+    const navigate = useNavigate();
 
     const [currentlySelectedEngineType, setCurrentlySelectedEngineType] = useState(null);
     const [isDisabledSubmitBtn, setIsDisabledSubmitBtn] = useState(true);
@@ -23,14 +24,13 @@ function GameScreen({ onEndGame }) {
     const audioObj = useRef(null);
 
 
+
     useEffect(() => {
         if (hasfetched.current) return;
         hasfetched.current = true;
 
         async function fetchClipToGuess() {
             try {
-                const urlSplitAtSlashesArr = window.location.href.split("/");
-                const gamemode = urlSplitAtSlashesArr[urlSplitAtSlashesArr.length - 1];
                 const response = await fetch(`${API_BASE_URL}/api/clips/${gamemode}`)
                 if (response.ok) {
                     const data = await response.json();
@@ -38,10 +38,20 @@ function GameScreen({ onEndGame }) {
                     console.log("Successful fetch.");
                     console.log(data);
                 } else {
-                    console.log("Something went wrong.");
+                    console.error("Something went wrong. Redirecting to main page.");
+                    onLoadError?.();
+                    navigate("/", {
+                        replace: true,
+                        state: { error: "Could not load the requested item." }
+                    })
                 }
             } catch (error) {
                 console.error(error.message);
+                onLoadError?.();
+                navigate("/", {
+                    replace: true,
+                    state: { error: "Could not load the requested item." }
+                })
             }
         }
         fetchClipToGuess();
@@ -110,12 +120,20 @@ function GameScreen({ onEndGame }) {
                 console.log("Successful post.");
                 onEndGame(data);
             } else {
-                console.log("Something went wrong.");
-                //TODO: navigate back to /revle
+                console.error("Something went wrong. Redirecting to main page.");
+                onLoadError?.();
+                navigate("/", {
+                    replace: true,
+                    state: { error: "Could not load the requested item." }
+                })
             }
         } catch (error) {
             console.error(error.message);
-            //TODO: navigate back to /revle
+            onLoadError?.();
+            navigate("/", {
+                replace: true,
+                state: { error: "Could not load the requested item." }
+            })
         }
     }
 

@@ -5,7 +5,7 @@ import LeaderboardDisplay from "./LeaderboardDisplay";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-function SummaryScreen({ numberOfCorrect, howManyRounds }) {
+function SummaryScreen({ numberOfCorrect, howManyRounds, gamemode }) {
 
     const [resultMsg, setResultMsg] = useState(null);
     const [nameInput, setNameInput] = useState("");
@@ -33,21 +33,16 @@ function SummaryScreen({ numberOfCorrect, howManyRounds }) {
         setIsLeaderboardNeededToShow(true);
     }
 
-    function getGameMode() {
-        const urlSplitAtSlashesArr = window.location.href.split("/");
-        const gamemode = urlSplitAtSlashesArr[urlSplitAtSlashesArr.length - 1];
-        return gamemode;
-    }
-
     async function handlePostToLeaderboard(e) {
         e.preventDefault();
 
-        console.log({ playerName: nameInput, score: numberOfCorrect, gameMode: getGameMode().toUpperCase().replace("-", "_") })
+        const backendGameMode = gamemode.toUpperCase().replace("-", "_");
+        console.log({ playerName: nameInput, score: numberOfCorrect, gameMode: backendGameMode })
         try {
             const response = await fetch(`${API_BASE_URL}/api/leaderboard`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ playerName: nameInput, score: numberOfCorrect, gameMode: getGameMode().toUpperCase().replace("-", "_") })
+                body: JSON.stringify({ playerName: nameInput, score: numberOfCorrect, gameMode: backendGameMode })
             })
 
             if (response.ok) {
@@ -87,7 +82,7 @@ function SummaryScreen({ numberOfCorrect, howManyRounds }) {
                 </>
             ) : (
                 <LeaderboardDisplay
-                    gamemode={getGameMode()}
+                    gamemode={gamemode}
                     currentUserName={submittedUser ? submittedUser.playerName : null}
                     currentUserId={submittedUser ? submittedUser.id : null}
                     onBack={() => setIsLeaderboardNeededToShow(false)}

@@ -6,7 +6,7 @@ import GameScreen from "../components/GameScreen";
 import ResultScreen from "../components/ResultScreen";
 import SummaryScreen from "../components/SummaryScreen";
 
-function FiveRoundRevle({ howManyRounds }) {
+function FiveRoundRevle({ gamemode, howManyRounds }) {
 
     const [isStartGame, setIsStartGame] = useState(false);
     const [isEndOfGame, setIsEndOfGame] = useState(false);
@@ -60,6 +60,7 @@ function FiveRoundRevle({ howManyRounds }) {
                 ) : isStartGame && !isEndOfGame ? (
                     <GameScreen
                         onEndGame={handleEndGame}
+                        gamemode={gamemode}
                     />
                 ) : !isSummaryRender ? (
                     <>
@@ -73,7 +74,11 @@ function FiveRoundRevle({ howManyRounds }) {
                         </div>
                     </>
                 ) : (
-                    <SummaryScreen numberOfCorrect={correctAnswers} howManyRounds={howManyRounds} />
+                    <SummaryScreen
+                        numberOfCorrect={correctAnswers}
+                        howManyRounds={howManyRounds}
+                        gamemode={gamemode}
+                    />
                 )}
             </div>
         </div>
