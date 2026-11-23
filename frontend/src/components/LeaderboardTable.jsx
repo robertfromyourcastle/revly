@@ -21,7 +21,7 @@ function LeaderboardTable({ rows, currentEntryId, currentUserName, currentPage, 
                                 className={isHighlighted ? 'highlight-user' : ''}
                             >
                                 <td>{((currentPage - 1) * 10) + index + 1}</td>
-                                <td>{row.playerName}</td>
+                                <td title={row.playerName}>{row.playerName}</td>
                                 <td>{howManyRounds}/{row.score}</td>
                                 <td>{new Date(row.playedAt).toLocaleDateString()}</td>
                             </tr>
