@@ -22,10 +22,10 @@ function Revle({ gamemode }) {
     const [result, setResult] = useState(lastResult);
 
     useEffect(() => {
-        if (location.state?.error) {
+        if (location.pathname === "/" || location.state?.error) {
             setIsStartGame(false);
         }
-    }, [location.key, location.state])
+    }, [location.key, location.pathname, location.state])
 
     function handleLoadError() {
         setIsStartGame(false);
