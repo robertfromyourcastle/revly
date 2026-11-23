@@ -46,7 +46,6 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
                     const data = await response.json();
                     setClipToGuess(data);
                     console.log("Successful fetch.");
-                    console.log(data);
                 } else {
                     console.error("Something went wrong. Redirecting to main page.");
                     onLoadError?.();
@@ -99,27 +98,6 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
 
     function playAudio() {
         if (clipToGuess) {
-            /* // 1. Initialize the Audio Context
-            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-
-            // 2. Create a source node from your existing Audio element
-            const source = audioContext.createMediaElementSource(audioObj.current);
-
-            // 3. Create a Gain Node (Volume controller - can go above 1.0!)
-            const gainNode = audioContext.createGain();
-            gainNode.gain.setValueAtTime(0.5, audioContext.currentTime); // Set target volume limit
-
-            // 4. Create a Dynamics Compressor Node (The Limiter)
-            const limiter = audioContext.createDynamicsCompressor();
-            limiter.threshold.setValueAtTime(-3, audioContext.currentTime); // Start compressing at -3dB
-            limiter.knee.setValueAtTime(0, audioContext.currentTime);       // Hard limit
-            limiter.ratio.setValueAtTime(20, audioContext.currentTime);     // High compression ratio (brick-wall)
-
-            // 5. Connect the audio chain: Source -> Volume -> Limiter -> Speakers
-            source.connect(gainNode);
-            gainNode.connect(limiter);
-            limiter.connect(audioContext.destination); */
-
             audioObj.current.play().catch(error => {
                 console.error("Playback failed:", error);
             });
