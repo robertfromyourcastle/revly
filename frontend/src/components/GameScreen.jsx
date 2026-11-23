@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 
 import { engineTypeIconPaths } from '../utils/engineTypeIconPath';
+import { getStoredValue, setStoredValue } from '../utils/localDate';
 import EngineSelector from './EngineSelector';
 import { useNavigate } from 'react-router-dom';
 
@@ -8,6 +9,8 @@ import hoverPlaySoundButton from '../assets/play-sound-2.svg'
 import defaultPlaySoundButton from '../assets/play-sound-1.svg'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const DEFAULT_VOLUME = 0.5;
+const VOLUME_STORAGE_KEY = "audioVolume";
 
 function GameScreen({ onEndGame, onLoadError, gamemode }) {
 
@@ -22,6 +25,13 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
 
     const [clipToGuess, setClipToGuess] = useState(null);
     const audioObj = useRef(null);
+    const [volume, setVolume] = useState(() => {
+        const storedVolume = Number(getStoredValue(VOLUME_STORAGE_KEY, String(DEFAULT_VOLUME)));
+        return Number.isFinite(storedVolume)
+            ? Math.min(1, Math.max(0, storedVolume))
+            : DEFAULT_VOLUME;
+    });
+    const volumeRef = useRef(volume);
 
 
 
@@ -67,8 +77,20 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
     useEffect(() => {
         if (clipToGuess) {
             audioObj.current = new Audio(clipToGuess.fileUrl);
+            audioObj.current.volume = volumeRef.current;
         }
     }, [clipToGuess])
+
+    function handleVolumeChange(event) {
+        const nextVolume = Number(event.target.value);
+        volumeRef.current = nextVolume;
+        setVolume(nextVolume);
+        setStoredValue(VOLUME_STORAGE_KEY, String(nextVolume));
+
+        if (audioObj.current) {
+            audioObj.current.volume = nextVolume;
+        }
+    }
 
     function handleSelected(selectedType) {
         setIsDisabledSubmitBtn(true);
@@ -169,6 +191,20 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
                         onClick={playAudio}
                     />
                 </button>
+            </div>
+            <div className='volume-control'>
+                <label htmlFor='engine-volume'>Volume</label>
+                <input
+                    id='engine-volume'
+                    type='range'
+                    min='0'
+                    max='1'
+                    step='0.05'
+                    value={volume}
+                    onChange={handleVolumeChange}
+                    aria-label='Engine volume'
+                />
+                <output htmlFor='engine-volume'>{Math.round(volume * 100)}%</output>
             </div>
             <div className='engine-type-selection'>
                 <EngineSelector currentlySelected={handleSelected} />

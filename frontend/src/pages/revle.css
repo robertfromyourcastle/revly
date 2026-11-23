@@ -173,6 +173,28 @@
     transition: all 3s ease;
 }
 
+.volume-control {
+    width: 80%;
+    margin: 14px auto 0;
+    display: grid;
+    grid-template-columns: auto 1fr 44px;
+    align-items: center;
+    gap: 10px;
+    color: #817E7E;
+    font-size: 0.9rem;
+}
+
+.volume-control input[type="range"] {
+    width: 100%;
+    accent-color: #FA9256;
+    cursor: pointer;
+}
+
+.volume-control output {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
 
 .engine-type-selection {
     width: 80%;
