@@ -5,6 +5,7 @@ import I6 from '../assets/i6.svg'
 import V6 from '../assets/v6-red.svg'
 import V8 from '../assets/v8-red.svg'
 import V10 from '../assets/v10-red.svg'
+import placeholder from "../assets/choose-engine.svg"
 
 export const engineTypeIconPaths = [
         {
@@ -34,5 +35,9 @@ export const engineTypeIconPaths = [
         {
             abbr: "V10",
             path: V10
+        },
+        {
+            abbr: "placeholder",
+            path: placeholder
         }
 ]

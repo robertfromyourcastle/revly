@@ -196,13 +196,21 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
                             alt="Selected engine type icon"
                             className='selected-engine-type-icon-active'
                         />
+                    } else if (path.abbr === "placeholder" && !currentlySelectedEngineType) {
+                        return <img
+                            key={id}
+                            src={path.path}
+                            alt="Choose an engine type!"
+                            className='selected-engine-type-icon-active'
+                        />
+                    } else {
+                        return <img
+                            key={id}
+                            src={path.path}
+                            alt="Selected engine type icon"
+                            className='selected-engine-type-icon'
+                        />
                     }
-                    return <img
-                        key={id}
-                        src={path.path}
-                        alt="Selected engine type icon"
-                        className='selected-engine-type-icon'
-                    />
                 })}
             </div>
             <div className='play-sound-btn-container'>
