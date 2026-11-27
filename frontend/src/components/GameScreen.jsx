@@ -22,6 +22,7 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
     const [result, setResult] = useState(null);
 
     const [isHoveredPlaySoundButton, setIsHoveredPlaySoundButton] = useState(false);
+    const [isPlaying, setIsPlaying] = useState(false);
 
     const [clipToGuess, setClipToGuess] = useState(null);
     const audioObj = useRef(null);
@@ -74,10 +75,41 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
     }, [currentlySelectedEngineType])
 
     useEffect(() => {
-        if (clipToGuess) {
-            audioObj.current = new Audio(clipToGuess.fileUrl);
-            audioObj.current.volume = volumeRef.current;
-        }
+        if (!clipToGuess) return undefined;
+
+        const audio = new Audio(clipToGuess.fileUrl);
+        audio.volume = volumeRef.current;
+        audioObj.current = audio;
+
+        const handlePlay = () => setIsPlaying(true);
+        const handlePause = () => setIsPlaying(false);
+        const handleEnded = () => setIsPlaying(false);
+        const stopWhenHidden = () => {
+            if (document.hidden) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        };
+
+        audio.addEventListener('play', handlePlay);
+        audio.addEventListener('pause', handlePause);
+        audio.addEventListener('ended', handleEnded);
+        document.addEventListener('visibilitychange', stopWhenHidden);
+
+        if (document.hidden) stopWhenHidden();
+
+        return () => {
+            document.removeEventListener('visibilitychange', stopWhenHidden);
+            audio.pause();
+            audio.currentTime = 0;
+            audio.removeEventListener('play', handlePlay);
+            audio.removeEventListener('pause', handlePause);
+            audio.removeEventListener('ended', handleEnded);
+
+            if (audioObj.current === audio) {
+                audioObj.current = null;
+            }
+        };
     }, [clipToGuess])
 
     function handleVolumeChange(event) {
@@ -97,16 +129,30 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
     }
 
     function playAudio() {
-        if (clipToGuess) {
-            audioObj.current.play().catch(error => {
-                console.error("Playback failed:", error);
-            });
+        const audio = audioObj.current;
+        if (!audio) return;
+
+        if (!audio.paused && !audio.ended) {
+            stopAudio();
+            return;
         }
+
+        if (audio.ended) audio.currentTime = 0;
+        audio.play().catch(error => {
+            console.error("Playback failed:", error);
+        });
+    }
+
+    function stopAudio() {
+        const audio = audioObj.current;
+        if (!audio) return;
+
+        audio.pause();
+        audio.currentTime = 0;
     }
 
     async function checkGuess() {
-        audioObj.current.pause()
-        audioObj.current.currentTime = 0;
+        stopAudio();
         try {
             const response = await fetch(`${API_BASE_URL}/api/clips/${clipToGuess.id}/guess`, {
                 method: "POST",
@@ -160,13 +206,18 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
                 })}
             </div>
             <div className='play-sound-btn-container'>
-                <button type='button' className='play-sound-btn'>
+                <button
+                    type='button'
+                    className='play-sound-btn'
+                    onClick={playAudio}
+                    aria-label='Engine sound'
+                    aria-pressed={isPlaying}
+                >
                     <img
                         src={isHoveredPlaySoundButton ? hoverPlaySoundButton : defaultPlaySoundButton}
-                        alt="Play engine sound button"
+                        alt=""
                         onMouseEnter={() => setIsHoveredPlaySoundButton(true)}
                         onMouseLeave={() => setIsHoveredPlaySoundButton(false)}
-                        onClick={playAudio}
                     />
                 </button>
             </div>
