@@ -1,10 +1,10 @@
 .report-btn {
     margin-top: auto;      /* Pushes to the bottom if content is short */
     align-self: flex-end;  /* Pushes to the right edge of the viewport */
-    margin-right: 16px;    /* Clean spacing from the right edge */
-    margin-bottom: 16px;   /* Clean spacing from the bottom edge */
-    width: 56px;
-    height: 56px;
+    margin-right: clamp(16px, 0.7vw, 32px);
+    margin-bottom: clamp(16px, 0.7vw, 32px);
+    width: clamp(56px, 2.7vw, 112px);
+    height: clamp(56px, 2.7vw, 112px);
     padding: 0;
     border: none;
     background-color: transparent;
@@ -24,42 +24,48 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 24px;
+	padding: 1.5em;
 	box-sizing: border-box;
 	background-color: rgba(36, 36, 35, 0.45);
     font-family: 'Helvetica', Arial, sans-serif;
 }
 
+@media (min-width: 1440px) {
+	.modal {
+	    font-size: clamp(1rem, calc(0.45rem + 0.6vw), 2rem);
+	}
+}
+
 .modal-content {
 	position: relative;
-	width: min(440px, 100%);
-	padding: 32px;
+	width: min(27.5em, 100%);
+	padding: 2em;
 	box-sizing: border-box;
-	border-radius: 20px;
+	border-radius: 1.25em;
 	background-color: #F9EDDA;
-	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+	box-shadow: 0 1.5em 3.75em rgba(0, 0, 0, 0.22);
 }
 
 .modal-content .label {
-	margin: 0 32px 24px 0;
+	margin: 0 2em 1.5em 0;
 	color: #242423;
-	font-size: 1.35rem;
+	font-size: 1.35em;
 	line-height: 1.25;
     font-weight: bold;
 }
 
 .close-btn {
 	position: absolute;
-	top: 14px;
-	right: 16px;
-	width: 32px;
-	height: 32px;
+	top: 0.875em;
+	right: 1em;
+	width: 2em;
+	height: 2em;
 	padding: 0;
 	border: none;
 	border-radius: 50%;
 	background-color: transparent;
 	color: #817E7E;
-	font-size: 1.8rem;
+	font-size: 1.8em;
 	line-height: 1;
 	cursor: pointer;
 }
@@ -72,18 +78,18 @@
 
 .modal-content .textarea-field {
 	width: 100%;
-	min-height: 88px;
-	margin-bottom: 20px;
-	padding: 12px 14px;
+	min-height: 5.5em;
+	margin-bottom: 1.25em;
+	padding: 0.75em 0.875em;
 	box-sizing: border-box;
-	border: 1px solid #817E7E;
-	border-radius: 12px;
+	border: 0.0625em solid #817E7E;
+	border-radius: 0.75em;
 	background-color: transparent;
 	color: #242423;
 	font: inherit;
 	resize: vertical;
     font-weight: normal;
-    font-size: medium;
+    font-size: 1em;
 }
 
 .modal-content .btn--orange--rounded {

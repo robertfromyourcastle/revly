@@ -1,19 +1,22 @@
 nav {
     width: 100%;
-    height: 60px;
+    height: clamp(60px, 6vw, 144px);
     display: flex;
     flex-direction: row;
     align-items: center;
     font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1rem, calc(0.5rem + 0.55vw), 2rem);
 }
 
 .home-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 6%;
-    height: 100%;
-    margin: 0 10px;
+    width: clamp(60px, 6vw, 160px);
+    height: calc(100% - 1em);
+    margin: 1em 0.625em 0;
+    flex-shrink: 0;
+    align-self: flex-start;
 }
 
 .home-btn img {
@@ -22,20 +25,14 @@ nav {
     display: block;
 }
 
-@media (min-width: 769px) {
-    .home-btn {
-        align-self: flex-start;
-        height: calc(100% - 10px);
-        margin-top: 10px;
-    }
-}
-
 .page-link-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
-    padding: 0 0.5rem;
+    font-size: clamp(1rem, calc(0.2rem + 0.85vw), 2.5rem);
+    height: calc(100% - 1em);
+    margin-top: 1em;
+    padding: 0 0.5em;
 }
 
 .page-link {
@@ -46,32 +43,23 @@ nav {
     justify-content: center;
 }
 
-.link-text-content {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    padding: 0.5rem 1rem;
-    border-radius: 100px;
-    border: solid, #bbb9b9;
-    color: #232324;
-    /* background-color: #bbb9b9; */
-    cursor: pointer;
-    min-height: 22px;
-}
-
+.link-text-content,
 .link-text-content-active {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    white-space: nowrap;
-    padding: 0.5rem 1rem;
-    border-radius: 100px;
-    border: solid, #bbb9b9;
+    white-space: normal;
+    flex-shrink: 0;
+    padding: 0.5em 1em;
+    border-radius: 6.25em;
+    border: 0.1875em solid #bbb9b9;
     color: #232324;
-    background-color: #bbb9b9;
     cursor: pointer;
-    min-height: 22px;
+    min-height: 1.375em;
+}
+
+.link-text-content-active {
+    background-color: #bbb9b9;
 }
 
 
