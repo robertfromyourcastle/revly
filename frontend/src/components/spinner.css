@@ -1,0 +1,55 @@
+/* Revly palette: gray #817E7E (logo), orange #FA9256 */
+
+.spanner-loader {
+    display: block;
+    margin: 200px auto 200px auto;
+}
+
+.spanner-body {
+    fill: #817E7E;
+}
+
+.spanner-streaks path {
+    fill: none;
+    stroke: #FA9256;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.spanner-spin {
+    transform-origin: 100px 100px;
+    animation: spanner-spin 1.6s infinite;
+}
+
+.spanner-streaks {
+    animation: spanner-wind 1.6s infinite;
+}
+
+/* Starts at 45deg, ends at 45deg + 360deg (same pose).
+   Slow start -> fast middle -> slow finish, then a short rest before looping. */
+@keyframes spanner-spin {
+    0% {
+        transform: rotate(45deg);
+        animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+    }
+    80%,
+    100% {
+        transform: rotate(405deg);
+    }
+}
+
+/* Wind lines only show while the spanner is moving fast */
+@keyframes spanner-wind {
+    0% {
+        opacity: 0;
+        animation-timing-function: ease-in-out;
+    }
+    40% {
+        opacity: 1;
+        animation-timing-function: ease-in-out;
+    }
+    80%,
+    100% {
+        opacity: 0;
+    }
+}

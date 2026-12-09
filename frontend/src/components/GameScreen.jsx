@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { engineTypeIconPaths } from '../utils/engineTypeIconPath';
 import { getStoredValue, setStoredValue } from '../utils/localDate';
 import EngineSelector from './EngineSelector';
+import Spinner from './Spinner'
 import { useNavigate } from 'react-router-dom';
 
 import hoverPlaySoundButton from '../assets/play-sound-2.svg'
@@ -16,6 +17,7 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
 
     const hasfetched = useRef(false);
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
 
     const [currentlySelectedEngineType, setCurrentlySelectedEngineType] = useState(null);
     const [isDisabledSubmitBtn, setIsDisabledSubmitBtn] = useState(true);
@@ -34,6 +36,16 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
     });
     const volumeRef = useRef(volume);
 
+    function timeout(delay) {
+        return new Promise(res => setTimeout(res, delay));
+    }
+
+    function getRandomInt(min = 1000, max = 2000) {
+        const minCeiled = Math.ceil(min);
+        const maxFloored = Math.floor(max);
+        return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
+        // The maximum is inclusive and the minimum is inclusive
+    }
 
 
     useEffect(() => {
@@ -41,13 +53,18 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
         hasfetched.current = true;
 
         async function fetchClipToGuess() {
+            setLoading(true);
             try {
                 const response = await fetch(`${API_BASE_URL}/api/clips/${gamemode}`)
                 if (response.ok) {
                     const data = await response.json();
                     setClipToGuess(data);
                     console.log("Successful fetch.");
+
+                    await timeout(getRandomInt());
+                    setLoading(false)
                 } else {
+                    setLoading(false)
                     console.error("Something went wrong. Redirecting to main page.");
                     onLoadError?.();
                     navigate("/", {
@@ -56,6 +73,7 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
                     })
                 }
             } catch (error) {
+                setLoading(false)
                 console.error(error.message);
                 onLoadError?.();
                 navigate("/", {
@@ -183,7 +201,13 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
         }
     }
 
-
+    if (loading) {
+        return (
+            <>
+                <Spinner size={96} />
+            </>
+        )
+    }
 
     return (
         <>
