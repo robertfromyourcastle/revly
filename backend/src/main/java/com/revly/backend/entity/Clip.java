@@ -10,7 +10,8 @@ public class Clip {
     private Long id;
     @Enumerated(EnumType.STRING)
     private EngineType engineType;
-    private String fileUrl;
+    @Column(name = "file_name")
+    private String fileName;
     private int difficulty;
 
     public void setId(Long id) {
@@ -21,12 +22,12 @@ public class Clip {
         return id;
     }
 
-    public void setFileUrl(String fileUrl) {
-        this.fileUrl = fileUrl;
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
     }
 
-    public String getFileUrl() {
-        return fileUrl;
+    public String getFileName() {
+        return fileName;
     }
 
     public void setEngineType(EngineType engineType) {

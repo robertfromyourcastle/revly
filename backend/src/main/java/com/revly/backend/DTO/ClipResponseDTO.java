@@ -2,7 +2,7 @@ package com.revly.backend.DTO;
 
 public class ClipResponseDTO {
     private Long id;
-    private String fileUrl;
+    private String fileName;
     private int difficulty;
 
     public Long getId() {
@@ -13,12 +13,12 @@ public class ClipResponseDTO {
         this.id = id;
     }
 
-    public String getFileUrl() {
-        return fileUrl;
+    public String getFileName() {
+        return fileName;
     }
 
-    public void setFileUrl(String fileUrl) {
-        this.fileUrl = fileUrl;
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
     }
 
     public int getDifficulty() {

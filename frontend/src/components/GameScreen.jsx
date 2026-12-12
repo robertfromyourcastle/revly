@@ -95,7 +95,7 @@ function GameScreen({ onEndGame, onLoadError, gamemode }) {
     useEffect(() => {
         if (!clipToGuess) return undefined;
 
-        const audio = new Audio(clipToGuess.fileUrl);
+        const audio = new Audio(`${API_BASE_URL}/api/clips/${clipToGuess.id}/audio`);
         audio.volume = volumeRef.current;
         audioObj.current = audio;
 
