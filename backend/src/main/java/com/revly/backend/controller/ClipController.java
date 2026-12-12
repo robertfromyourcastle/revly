@@ -4,7 +4,8 @@ import com.revly.backend.DTO.ClipGuessRequestDTO;
 import com.revly.backend.DTO.ClipGuessResponseDTO;
 import com.revly.backend.DTO.ClipResponseDTO;
 import com.revly.backend.service.ClipService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,7 +16,6 @@ public class ClipController {
 
     private final ClipService clipService;
 
-    @Autowired
     public ClipController(ClipService clipService) {
         this.clipService = clipService;
     }
@@ -35,6 +35,13 @@ public class ClipController {
     @GetMapping("/five-rounds")
     public ClipResponseDTO getRandomClip() {
         return clipService.getRandomClip();
+    }
+
+    @GetMapping("/{id}/audio")
+    public ResponseEntity<byte[]> getClipAudio(@PathVariable("id") long clipId) {
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("audio/mpeg"))
+                .body(clipService.getClipAudio(clipId));
     }
 
     @PostMapping("/{id}/guess")
